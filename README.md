@@ -1,36 +1,296 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚂 نقشه تعاملی ایستگاه‌های قطار آلمان
 
-## Getting Started
+یک اپلیکیشن فرانت‌اند مدرن که ایستگاه‌های قطار آلمان را روی یک نقشه تعاملی Leaflet نمایش می‌دهد. این برنامه به کاربران امکان فیلتر کردن ایستگاه‌ها بر اساس شهر و تعامل با نقشه و لیست ایستگاه‌ها را می‌دهد.
 
-First, run the development server:
+## ✨ ویژگی‌ها
+
+- **📡 دریافت داده**: دریافت اطلاعات ایستگاه‌ها از API GitHub Gist
+- **🗺️ نمایش نقشه**: نمایش تمام ایستگاه‌ها روی نقشه Leaflet که روی آلمان متمرکز شده است
+- **📋 لیست ایستگاه‌ها**: نمایش لیست تمام ایستگاه‌ها با نام و شهر
+- **🔍 فیلتر شهر**: فیلتر کردن ایستگاه‌ها بر اساس شهر با استفاده از dropdown
+- **🎯 نقشه تعاملی**: کلیک روی ایستگاه‌ها در لیست برای زوم کردن نقشه به آن موقعیت
+- **⚡ حالت‌های Loading و Error**: مدیریت صحیح حالت‌های بارگذاری و خطا
+- **🎨 طراحی حرفه‌ای**: رابط کاربری مدرن و صنعتی با Tailwind CSS
+- **🌙 Dark Mode**: پشتیبانی از حالت تاریک
+
+## 🛠️ تکنولوژی‌های استفاده شده
+
+### Core Technologies
+- **React 19.2.3** - کتابخانه UI برای ساخت رابط کاربری
+- **Next.js 16.1.1** - فریمورک React با App Router برای بهینه‌سازی و SSR
+- **TypeScript 5** - برای امنیت نوع داده و کد بهتر
+
+### UI & Styling
+- **Tailwind CSS 4** - فریمورک CSS utility-first برای استایل‌دهی سریع و حرفه‌ای
+- **PostCSS** - پردازشگر CSS
+
+### Map & Visualization
+- **Leaflet 1.9.4** - کتابخانه JavaScript برای نقشه‌های تعاملی
+- **react-leaflet 5.0.0** - بایندینگ‌های React برای Leaflet
+
+### Testing
+- **Jest 30.2.0** - فریمورک تست JavaScript
+- **React Testing Library 16.3.1** - ابزار تست برای کامپوننت‌های React
+- **@testing-library/jest-dom** - متدهای اضافی Jest برای DOM
+- **jest-environment-jsdom** - محیط تست برای شبیه‌سازی DOM
+
+### Development Tools
+- **ESLint 9** - لینتر کد برای حفظ کیفیت کد
+- **TypeScript Types** - تایپ‌های TypeScript برای تمام کتابخانه‌ها
+
+## 📦 پیش‌نیازها
+
+قبل از شروع، مطمئن شوید که موارد زیر روی سیستم شما نصب است:
+
+- **Node.js** نسخه 18 یا بالاتر
+- **npm** (که با Node.js نصب می‌شود) یا **yarn** یا **pnpm**
+
+برای بررسی نسخه Node.js:
+```bash
+node --version
+```
+
+## 🚀 نحوه نصب و اجرا
+
+### 1. کلون کردن پروژه
+
+```bash
+git clone <repository-url>
+cd train-station
+```
+
+### 2. نصب وابستگی‌ها
+
+```bash
+npm install
+```
+
+این دستور تمام پکیج‌های مورد نیاز پروژه را از `package.json` نصب می‌کند.
+
+### 3. اجرای سرور توسعه
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+پس از اجرای این دستور، پروژه روی آدرس زیر در دسترس خواهد بود:
+- **http://localhost:3000**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+مرورگر به صورت خودکار باز می‌شود و می‌توانید تغییرات را به صورت زنده مشاهده کنید.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. ساخت نسخه Production
 
-## Learn More
+برای ساخت نسخه بهینه شده برای production:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+سپس برای اجرای نسخه production:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+```
 
-## Deploy on Vercel
+## 🧪 اجرای تست‌ها
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### اجرای تمام تست‌ها
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+```
+
+### اجرای تست‌ها در حالت Watch
+
+برای اجرای تست‌ها به صورت مداوم و مشاهده تغییرات:
+
+```bash
+npm run test:watch
+```
+
+### تست‌های موجود
+
+پروژه شامل تست‌های زیر است:
+- ✅ تست حالت بارگذاری
+- ✅ تست دریافت و نمایش ایستگاه‌ها
+- ✅ تست مدیریت خطا
+- ✅ تست فیلتر شهر
+- ✅ تست نمایش تعداد ایستگاه‌ها
+
+## 📁 ساختار پروژه
+
+```
+train-station/
+├── app/                          # پوشه اصلی Next.js App Router
+│   ├── page.tsx                 # صفحه اصلی با منطق دریافت داده و مدیریت state
+│   ├── layout.tsx               # Layout اصلی برنامه
+│   └── globals.css              # استایل‌های سراسری و تنظیمات Tailwind
+│
+├── components/                  # کامپوننت‌های React
+│   ├── Map.tsx                  # کامپوننت نقشه Leaflet
+│   ├── StationsList.tsx        # کامپوننت لیست ایستگاه‌ها
+│   └── CityFilter.tsx          # کامپوننت فیلتر شهر
+│
+├── types/                       # تعاریف TypeScript
+│   └── station.ts              # اینترفیس Station
+│
+├── __tests__/                   # فایل‌های تست
+│   └── page.test.tsx           # تست‌های صفحه اصلی
+│
+├── public/                      # فایل‌های استاتیک
+│
+├── jest.config.js              # تنظیمات Jest
+├── jest.setup.js               # تنظیمات اولیه Jest
+├── jest.d.ts                   # تایپ‌های Jest
+├── tsconfig.json               # تنظیمات TypeScript
+├── next.config.ts              # تنظیمات Next.js
+├── package.json                # وابستگی‌ها و اسکریپت‌ها
+└── README.md                   # این فایل
+```
+
+## 🎯 دستورات مهم
+
+| دستور | توضیح |
+|------|-------|
+| `npm run dev` | اجرای سرور توسعه |
+| `npm run build` | ساخت نسخه production |
+| `npm start` | اجرای نسخه production |
+| `npm test` | اجرای تست‌ها |
+| `npm run test:watch` | اجرای تست‌ها در حالت watch |
+| `npm run lint` | بررسی کد با ESLint |
+
+## 🔧 تصمیمات فنی
+
+### 1. استفاده از Next.js با App Router
+- انتخاب Next.js برای بهینه‌سازی‌های داخلی و استقرار آسان
+- استفاده از App Router برای الگوهای مدرن React و عملکرد بهتر
+- کامپوننت‌های کلاینت (`'use client'`) برای ویژگی‌های تعاملی که نیاز به API های مرورگر دارند
+
+### 2. Dynamic Import برای کامپوننت Map
+- Leaflet نیاز به API های مرورگر (window, document) دارد که در SSR در دسترس نیستند
+- استفاده از `next/dynamic` با `ssr: false` برای بارگذاری کامپوننت Map فقط در سمت کلاینت
+- این کار از خطاهای hydration جلوگیری می‌کند و اطمینان می‌دهد نقشه به درستی کار می‌کند
+
+### 3. TypeScript
+- افزودن امنیت نوع داده در سراسر برنامه
+- تعریف اینترفیس Station برای اطمینان از سازگاری داده‌ها
+- کمک به شناسایی خطاها در زمان کامپایل
+
+### 4. مدیریت State
+- استفاده از React Hooks (useState, useEffect, useMemo) برای مدیریت state محلی
+- نیازی به کتابخانه مدیریت state خارجی برای این مورد استفاده ساده نیست
+- استفاده از useMemo برای بهینه‌سازی عملکرد فیلتر ایستگاه‌ها و شهرهای یکتا
+
+### 5. رفع مشکل آیکون‌های Leaflet
+- رفع مشکل آیکون‌های پیش‌فرض marker در Next.js با تنظیم دستی URL آیکون‌ها
+- این یک مشکل رایج هنگام استفاده از Leaflet با Next.js به دلیل وضوح ماژول است
+
+### 6. استراتژی تست
+- استفاده از Jest با React Testing Library برای تست کامپوننت‌ها
+- تست‌ها بر روی رفتار کاربر متمرکز هستند: دریافت داده، فیلتر کردن، مدیریت خطا
+- Mock کردن next/dynamic و fetch API برای تست‌های قابل اعتماد
+
+## 🌐 API Endpoint
+
+برنامه داده‌ها را از این آدرس دریافت می‌کند:
+
+```
+https://gist.githubusercontent.com/neysidev/bbd40032f0f4e167a1e6a8b3e99a490c/raw
+```
+
+API یک آرایه از اشیاء ایستگاه با ساختار زیر برمی‌گرداند:
+
+```typescript
+{
+  id: number;        // شناسه یکتا
+  name: string;      // نام ایستگاه
+  city: string;      // شهر
+  lat: number;      // عرض جغرافیایی
+  lng: number;      // طول جغرافیایی
+}
+```
+
+## 🚢 استقرار (Deployment)
+
+برنامه برای استقرار روی Vercel پیکربندی شده است:
+
+### روش 1: استقرار با Vercel Dashboard
+
+1. کد را به یک repository Git (GitHub, GitLab, Bitbucket) push کنید
+2. پروژه را در [Vercel](https://vercel.com) import کنید
+3. Vercel به صورت خودکار Next.js را تشخیص می‌دهد و تنظیمات build را پیکربندی می‌کند
+4. روی دکمه Deploy کلیک کنید!
+
+### روش 2: استقرار با Vercel CLI
+
+```bash
+# نصب Vercel CLI
+npm i -g vercel
+
+# استقرار
+vercel
+```
+
+### استقرار روی پلتفرم‌های دیگر
+
+این برنامه روی هر پلتفرمی که Next.js را پشتیبانی می‌کند قابل استقرار است:
+- **Netlify**
+- **AWS Amplify**
+- **Railway**
+- **Render**
+
+## 🎨 ویژگی‌های طراحی
+
+- **طراحی مدرن و صنعتی**: استفاده از گرادیان‌ها، سایه‌ها و انیمیشن‌های smooth
+- **Responsive Design**: سازگار با تمام اندازه‌های صفحه نمایش
+- **Dark Mode**: پشتیبانی کامل از حالت تاریک
+- **Backdrop Blur**: افکت blur برای کارت‌ها و هدر
+- **Custom Scrollbar**: اسکرول‌بار سفارشی برای تجربه بهتر کاربری
+- **Loading States**: انیمیشن‌های بارگذاری حرفه‌ای
+- **Error Handling**: نمایش خطاها به صورت کاربرپسند
+
+## 🔮 بهبودهای آینده
+
+اگر زمان بیشتری داشتیم، می‌توانستیم موارد زیر را اضافه کنیم:
+
+1. **بهینه‌سازی عملکرد**
+   - پیاده‌سازی virtual scrolling برای لیست ایستگاه‌ها
+   - افزودن debouncing به فیلتر شهر
+   - Lazy loading برای marker های نقشه
+
+2. **تجربه کاربری بهتر**
+   - افزودن قابلیت جستجو (نه فقط فیلتر شهر، بلکه جستجو بر اساس نام ایستگاه)
+   - افزودن marker clustering برای عملکرد بهتر نقشه با ایستگاه‌های زیاد
+   - نمایش جزئیات ایستگاه در modal یا sidebar هنگام کلیک روی marker
+   - پشتیبانی از ناوبری با کیبورد
+   - پیاده‌سازی URL parameters برای اشتراک‌گذاری view های فیلتر شده
+
+3. **ویژگی‌های اضافی**
+   - محاسبه فاصله بین ایستگاه‌ها
+   - نمایش مسیر بین ایستگاه‌ها
+   - افزودن قابلیت علاقه‌مندی ایستگاه‌ها با local storage
+   - پیاده‌سازی toggle برای dark/light theme
+   - افزودن قابلیت export (CSV, JSON)
+
+4. **تست‌ها**
+   - افزودن پوشش تست جامع‌تر
+   - افزودن تست‌های integration برای تعاملات نقشه
+   - افزودن تست‌های E2E با Playwright یا Cypress
+
+5. **کیفیت کد**
+   - افزودن قوانین ESLint خاص پروژه
+   - راه‌اندازی pre-commit hooks با Husky
+   - افزودن Storybook برای مستندسازی کامپوننت‌ها
+   - پیاده‌سازی error boundary components
+
+## 📝 مجوز
+
+این پروژه open source است و تحت مجوز MIT در دسترس قرار دارد.
+
+## 👨‍💻 توسعه‌دهنده
+
+این پروژه به عنوان یک نمونه کار فرانت‌اند حرفه‌ای ساخته شده است.
+
+---
+
+**نکته**: برای سوالات یا مشکلات، لطفاً یک issue در repository ایجاد کنید.
